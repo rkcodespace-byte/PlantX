@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantX | Smart Agriculture</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="bi bi-flower1"></i></div>
+            <div>
+                <h4>PlantX</h4>
+                <small>Smart Agriculture</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="side-nav">
+            <button class="nav-link active" data-page="dashboard">
+                <i class="bi bi-grid"></i> Dashboard
+            </button>
+
+            <button class="nav-link" data-page="farmers">
+                <i class="bi bi-people"></i> Farmers
+            </button>
+
+            <button class="nav-link" data-page="crops">
+                <i class="bi bi-flower2"></i> Crops
+            </button>
+
+            <button class="nav-link" data-page="lands">
+                <i class="bi bi-map"></i> Land Management
+            </button>
+
+            <button class="nav-link" data-page="cultivations">
+                <i class="bi bi-tree"></i> Cultivation
+            </button>
+
+            <button class="nav-link" data-page="weather">
+                <i class="bi bi-cloud-sun"></i> Weather
+            </button>
+
+            <button class="nav-link" data-page="inventory">
+                <i class="bi bi-box-seam"></i> Inventory
+            </button>
+
+            <button class="nav-link" data-page="market">
+                <i class="bi bi-shop"></i> Market Prices
+            </button>
+
+            <div class="menu-label mt-4">INSIGHTS</div>
+
+            <button class="nav-link" data-page="analytics">
+                <i class="bi bi-bar-chart"></i> Analytics
+            </button>
+
+            <button class="nav-link" data-page="reports">
+                <i class="bi bi-file-earmark-bar-graph"></i> Reports
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            System Online
+            <small>PlantX v1.0</small>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div>
+                    <h5 id="pageTitle">Dashboard</h5>
+                    <small>Smart Agriculture Management</small>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="live-status">
+                    <span class="status-dot"></span> Live System
+                </span>
+                <div class="user-avatar">PX</div>
+            </div>
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="content-area">
+
+            <!-- DASHBOARD -->
+            <section class="page-section active" id="page-dashboard">
+
+                <div class="welcome-section">
+                    <div>
+                        <span class="eyebrow">AGRICULTURE OVERVIEW</span>
+                        <h2>Welcome to PlantX <span>🌱</span></h2>
+                        <p>Monitor your farm operations and agricultural performance.</p>
+                    </div>
+                    <button class="btn btn-green" onclick="loadDashboard()">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="bi bi-people"></i></div>
+                        <span>Total Farmers</span>
+                        <h3 id="statFarmers">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="bi bi-flower2"></i></div>
+                        <span>Crop Types</span>
+                        <h3 id="statCrops">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="bi bi-map"></i></div>
+                        <span>Land Area</span>
+                        <h3 id="statLand">0 <small>acres</small></h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="bi bi-box-seam"></i></div>
+                        <span>Total Inventory</span>
+                        <h3 id="statInventory">0</h3>
+                    </div>
+                </div>
+
+                <div class="stats-grid secondary-stats">
+                    <div class="stat-card">
+                        <span>Total Cultivations</span>
+                        <h3 id="statCultivations">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Total Production</span>
+                        <h3 id="statProduction">0</h3>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h5>Production Overview</h5>
+                                <small>Crop production by cultivation record</small>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="productionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h5>System Information</h5>
+                                <small>PlantX application status</small>
+                            </div>
+                        </div>
+
+                        <div class="system-info">
+                            <div><span>Application</span><strong>PlantX</strong></div>
+                            <div><span>Backend</span><strong>FastAPI</strong></div>
+                            <div><span>Database</span><strong>SQLite</strong></div>
+                            <div><span>Analytics</span><strong>NumPy + Pandas</strong></div>
+                            <div><span>API Status</span><strong class="text-success" id="apiStatus">Checking...</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- DATA MANAGEMENT PAGES -->
+            <section class="page-section" id="page-farmers">
+                <div class="section-heading">
+                    <div>
+                        <h2>Farmer Management</h2>
+                        <p>Register and manage farmer information.</p>
+                    </div>
+                </div>
+                <div id="content-farmers"></div>
+            </section>
+
+            <section class="page-section" id="page-crops">
+                <div class="section-heading">
+                    <div>
+                        <h2>Crop Management</h2>
+                        <p>Maintain crop varieties and details.</p>
+                    </div>
+                </div>
+                <div id="content-crops"></div>
+            </section>
+
+            <section class="page-section" id="page-lands">
+                <div class="section-heading">
+                    <div>
+                        <h2>Land Management</h2>
+                        <p>Manage farmer land and soil information.</p>
+                    </div>
+                </div>
+                <div id="content-lands"></div>
+            </section>
+
+            <section class="page-section" id="page-cultivations">
+                <div class="section-heading">
+                    <div>
+                        <h2>Cultivation Management</h2>
+                        <p>Track sowing, harvesting and production.</p>
+                    </div>
+                </div>
+                <div id="content-cultivations"></div>
+            </section>
+
+            <section class="page-section" id="page-weather">
+                <div class="section-heading">
+                    <div>
+                        <h2>Weather Monitoring</h2>
+                        <p>Record weather and fetch current weather data.</p>
+                    </div>
+                </div>
+
+                <div class="panel mb-4">
+                    <h5>Get Live Weather</h5>
+                    <form id="weatherLookupForm" class="row g-3 mt-1">
+                        <div class="col-md-4">
+                            <label class="form-label">Latitude</label>
+                            <input class="form-control" id="latitude" type="number" step="any" value="11.6643" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Longitude</label>
+                            <input class="form-control" id="longitude" type="number" step="any" value="78.1460" required>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <button class="btn btn-green w-100">Fetch Weather</button>
+                        </div>
+                    </form>
+                    <div id="liveWeatherResult" class="mt-3"></div>
+                </div>
+
+                <div id="content-weather"></div>
+            </section>
+
+            <section class="page-section" id="page-inventory">
+                <div class="section-heading">
+                    <div>
+                        <h2>Inventory Management</h2>
+                        <p>Track available crop stock and quantities.</p>
+                    </div>
+                </div>
+                <div id="content-inventory"></div>
+            </section>
+
+            <section class="page-section" id="page-market">
+                <div class="section-heading">
+                    <div>
+                        <h2>Crop Market Prices</h2>
+                        <p>Maintain market-wise crop price records.</p>
+                    </div>
+                </div>
+                <div id="content-market"></div>
+            </section>
+
+
+            <!-- ANALYTICS -->
+            <section class="page-section" id="page-analytics">
+                <div class="section-heading">
+                    <div>
+                        <h2>Agricultural Analytics</h2>
+                        <p>Analyze production, yield, seasons, weather and market prices.</p>
+                    </div>
+                    <button class="btn btn-green" onclick="loadAnalytics()">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Average Production</span>
+                        <h3 id="analyticsAverage">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Average Yield</span>
+                        <h3 id="analyticsYield">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Total Rainfall</span>
+                        <h3 id="analyticsRainfall">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Average Market Price</span>
+                        <h3 id="analyticsPrice">₹0</h3>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <h5>Seasonal Production</h5>
+                        <div class="chart-container">
+                            <canvas id="seasonChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h5>Weather Summary</h5>
+                        <div id="weatherSummary" class="system-info mt-3"></div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- REPORTS -->
+            <section class="page-section" id="page-reports">
+                <div class="section-heading">
+                    <div>
+                        <h2>Reports & Exports</h2>
+                        <p>Export agricultural records in multiple formats.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h5>Generate Report</h5>
+
+                    <form id="reportForm" class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <label class="form-label">Select Data</label>
+                            <select class="form-select" id="reportType" required>
+                                <option value="farmers">Farmers</option>
+                                <option value="crops">Crops</option>
+                                <option value="lands">Lands</option>
+                                <option value="cultivations">Cultivations</option>
+                                <option value="weather">Weather Records</option>
+                                <option value="inventory">Inventory</option>
+                                <option value="market">Market Prices</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Report Format</label>
+                            <select class="form-select" id="reportFormat" required>
+                                <option value="json">JSON</option>
+                                <option value="csv">CSV</option>
+                                <option value="txt">Text</option>
+                                <option value="binary">Binary</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <button class="btn btn-green">
+                                <i class="bi bi-download"></i> Download Report
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel mt-4">
+                    <h5>Available Data Sources</h5>
+                    <div id="dataSources" class="system-info mt-3">
+                        Loading sources...
+                    </div>
+                </div>
+            </section>
+
+            <div id="toastMessage" class="toast-message"></div>
+
+        </div>
+
+        <footer class="footer">
+            PlantX © 2026 · Smart Agriculture and Crop Market Intelligence System
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/app.js"></script>
+
+</body>
+</html>
